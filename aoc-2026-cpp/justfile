@@ -1,0 +1,16 @@
+default:
+    @just --list
+
+run day part: (_run ("day" + replace_regex(day, '^[0-9]$', '0$0') + "_part" + part))
+
+test day part: (_test ("day" + replace_regex(day, '^[0-9]$', '0$0') + "_part" + part))
+
+_build $target:
+    cmake --preset clang23
+    cmake --build build --target "$target"
+
+_run $target: (_build target)
+    "./build/$target"
+
+_test $target: (_build target)
+    ctest --test-dir build --output-on-failure --no-tests=error -R "^${target}$"

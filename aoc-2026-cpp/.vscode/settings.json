@@ -1,0 +1,10 @@
+{
+  "clangd.path": "clangd-23",
+  "clangd.arguments": [
+    "--experimental-modules-support",
+    "--compile-commands-dir=${workspaceFolder}"
+  ],
+  "files.associations": {
+    "*.cppm": "cpp"
+  }
+}

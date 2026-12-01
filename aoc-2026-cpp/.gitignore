@@ -1,0 +1,6 @@
+/build/
+/day[0-9][0-9]/input.txt
+/day[0-9][0-9]/test*.txt
+!/.vscode/
+/.vscode/*
+!/.vscode/settings.json

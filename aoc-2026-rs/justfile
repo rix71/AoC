@@ -1,0 +1,8 @@
+new day:
+    cargo generate --path ./template --name day$(printf '%02d' {{day}})
+
+test day part:
+    cargo test -p day$(printf '%02d' {{day}}) test_part{{part}}
+
+run day part:
+    cargo run --release -p day$(printf '%02d' {{day}}) --bin part{{part}}
